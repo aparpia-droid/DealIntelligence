@@ -1,4 +1,4 @@
-# Dharmsee Parpia AI  
+# Deal Intelligence AI  
 Deal Intelligence & Negotiation Assistant
 
 ## Overview
