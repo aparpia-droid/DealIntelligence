@@ -9,7 +9,7 @@ from groq import Groq
 # =========================================================
 # Page config
 # =========================================================
-st.set_page_config(page_title="Dharmsee Parpia AI", layout="wide")
+st.set_page_config(page_title="Deal Intelligence AI", layout="wide")
 
 
 # =========================================================
@@ -352,7 +352,7 @@ def enforce_format(reply: str) -> str:
 # =========================================================
 # Title
 # =========================================================
-st.title("Dharmsee Parpia AI")
+st.title("Deal Intelligence AI")
 st.caption("Private Deal Intelligence System")
 
 
@@ -625,6 +625,11 @@ Deal Strength Score (0-100): {deal_score}
                 lines.append(f"Assistant: {clean_text(a)}")
             recent_conv = "\n".join(lines)
 
+        # FIX: avoid backslashes inside f-string expression blocks
+        recent_conv_block = ""
+        if recent_conv:
+            recent_conv_block = "Recent conversation:\n" + recent_conv
+
         # NEW: question routing rules (prevents the exact failures you saw)
         routing_rules = """
 Question routing rules (mandatory):
@@ -708,7 +713,7 @@ Break-even thresholds (precomputed - cite when asked about conditions/walk-away)
 
 {routing_rules}
 
-{"Recent conversation:\n" + recent_conv if recent_conv else ""}
+{recent_conv_block}
 
 User question:
 {user_q}
